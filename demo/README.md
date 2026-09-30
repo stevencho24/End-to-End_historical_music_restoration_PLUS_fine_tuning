@@ -6,7 +6,7 @@ Companion audio-demonstration website for **End-to-End Historical Music Restorat
 
 Node.js 20.9 or newer is required.
 
-The repository includes `.nvmrc` for Node.js 22 LTS. On the current research workstation, a compatible project-local runtime is already available at `/data/steven/.cache/node-v22.23.2/bin`.
+The repository includes `.nvmrc` for Node.js 22 LTS.
 
 ```bash
 npm install
@@ -50,14 +50,13 @@ public/audio/historical/example-id/samecfm.mp3
 
 Edit [`data/audioExamples.ts`](data/audioExamples.ts) to add examples or point a condition at an absolute object-storage, Hugging Face, or GitHub Releases URL. The browser uses `preload="metadata"`; it does not eagerly download every file. Keep only a small curated set in the Vercel repository and externally host any large collection.
 
-On the original research workstation, the checked-in media bundle can be regenerated from audited outputs with:
+The checked-in media bundle can be regenerated from audited outputs by setting `RESTOR_RESEARCH_ROOT` to a compatible research checkout:
 
 ```bash
-python3 scripts/stage_demo_audio.py
+RESTOR_RESEARCH_ROOT=/path/to/restor python3 scripts/stage_demo_audio.py
 ```
 
-The script records audio source paths, offsets, gains, hashes, channels, sample rates, and durations in `data/generated/`. Those absolute source paths are provenance records and are not used by the deployed site.
-Provenance-only source paths may retain the legacy `fms` experiment identifier; all public terminology uses FOS (Full-Orchestra + Section).
+The script records portable provenance URIs, offsets, gains, hashes, channels, sample rates, and durations in `data/generated/`. Provenance-only source paths may retain the legacy `fms` experiment identifier; all public terminology uses FOS (Full-Orchestra + Section).
 
 The Method section renders the paper pipeline figure from `public/figures/finalICASSPgood_qual.png` at the full content width.
 
@@ -71,7 +70,7 @@ Edit [`config/site.ts`](config/site.ts):
 
 ```ts
 paperUrl: "/paper.pdf",
-githubUrl: "https://github.com/stevencho24/End-to-End_historical_music_restoration",
+githubUrl: "https://github.com/stevencho24/End-to-End_historical_music_restoration_PLUS_fine_tuning",
 datasetUrl: "https://doi.org/10.5281/zenodo.22737610",
 arxivUrl: "",
 ```

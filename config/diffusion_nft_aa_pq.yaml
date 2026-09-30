@@ -1,0 +1,56 @@
+seed: 42
+checkpoint: $SAMECFM_TRAINING_CHECKPOINT
+checkpoint_sha256: a7d4b3ecba3fcff92da3ab9fd238c765685333cd81c3d0c394ac4ec0d116ce8d
+data_mode: ia_historical
+historical_score_csv: $IA_SCORE_CSV
+historical_window_manifest: $IA_WINDOW_MANIFEST
+split:
+  train_songs: 122
+  validation_songs: 15
+  test_songs: 16
+output_dir: $DIFFUSION_NFT_OUTPUT_ROOT/aa_pq
+reward: {name: aa_pq}
+
+rollout:
+  groups_per_iteration: 6
+  candidates_per_group: 24
+  euler_steps: 10
+  cfg_scale: 1.0
+  decode_batch_size: 8
+  reward_batch_size: 8
+
+training:
+  implicit_beta: 1.0
+  forward_time_points: 9
+  per_gpu_batch_size: 12
+  learning_rate: 1.0e-6
+  adam_betas: [0.9, 0.999]
+  weight_decay: 1.0e-4
+  max_grad_norm: 1.0
+  reference_coefficient: 1.0e-4
+  actor_ema_decay: 0.9
+  reward_epsilon: 1.0e-4
+  max_reward_saturation_fraction: 0.5
+  continue_after_safety_failure: true
+
+evaluation:
+  fixed_conditions: 96
+  bootstrap_iterations: 10000
+  iterations: [0, 1500]
+  target_paired_standardized_gain: 1.68
+  checkpoint_every: 10
+  retain_checkpoints: [50, 100]
+  audit_pairs: 24
+  audit_iteration: 100
+
+gates:
+  maximum_zero_variance_fraction: 0.05
+  minimum_median_group_range: 0.10
+  minimum_mean_group_std: 0.05
+  maximum_stratum_zero_variance_fraction: 0.10
+  minimum_fraction_improved: 0.60
+  manual_minimum_agreement: 16
+  maximum_median_absolute_rms_dbfs_delta: 1.0
+  maximum_mean_clipping_fraction_increase: 0.001
+  maximum_relative_mean_mel_mse_increase: 0.05
+  maximum_mean_sisdr_drop_db: 0.5

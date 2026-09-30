@@ -1,6 +1,6 @@
-# End-to-End Historical Music Restoration in Latent Space
+# End-to-End Historical Music Restoration in Latent Space + Fine-Tuning
 
-[![Demo](https://img.shields.io/badge/Demo-2ea44f?style=flat&logo=vercel&logoColor=white)](https://full-mix-historical-music-restorati.vercel.app/)
+[![Demo](https://img.shields.io/badge/Demo-2ea44f?style=flat&logo=vercel&logoColor=white)](https://historical-music-restoration-plus-f.vercel.app/)
 ![arXiv: TBD](https://img.shields.io/badge/arXiv-TBD-b31b1b?style=flat&logo=arxiv&logoColor=white)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat)](LICENSE)
@@ -21,7 +21,7 @@ Python 3.11 and an NVIDIA GPU are recommended. Accept the
 [SAME-L license](https://huggingface.co/stabilityai/SAME-L), then run:
 
 ```bash
-git clone https://github.com/stevencho24/End-to-End_historical_music_restoration.git
+git clone https://github.com/stevencho24/End-to-End_historical_music_restoration_PLUS_fine_tuning.git
 cd End-to-End_historical_music_restoration
 python -m venv .venv
 source .venv/bin/activate
@@ -31,7 +31,7 @@ bash prepare_data.sh
 scripts/infer_samecfm40_fos.sh path/to/input.wav output/restored
 ```
 
-`prepare_data.sh` downloads the v1.0.0 paper checkpoint, resumes interrupted
+`prepare_data.sh` downloads the v1.1.0 paper checkpoint, resumes interrupted
 downloads, and verifies its SHA-256. The restored WAV is written below
 `output/restored/`. SAME-L downloads automatically on first use.
 
@@ -138,7 +138,7 @@ with environment variables. Arbitrary-length input is converted to 44.1-kHz
 mono and processed with overlap-add.
 
 The checkpoint is also available on the
-[v1.0.0 release page](https://github.com/stevencho24/End-to-End_historical_music_restoration/releases/tag/v1.0.0).
+[v1.1.0 release page](https://github.com/stevencho24/End-to-End_historical_music_restoration_PLUS_fine_tuning/releases/tag/v1.1.0).
 Its expected SHA-256 is
 `2b13d250a66e3c640a52d3b5969951fd6d7a1336b5b5bd97770b28c5707f7ae3`.
 
@@ -253,3 +253,9 @@ The original code in this repository is released under the [MIT License](LICENSE
 ## 📬 Contact
 
 Steven Cho — [ORCID 0009-0008-0040-9312](https://orcid.org/0009-0008-0040-9312)
+
+## ✨ Exploratory reward fine-tuning
+
+This private research extension contains the four Diffusion-NFT reward ablations used in the thesis: AA-PQ, SongBench Instrument, SongBench Mixing, and conservative AA-PQ + SongBench. The ten-example demo also includes historical-input and base-SAMECFM anchors, all synchronized. See [`docs/fine_tuning.md`](docs/fine_tuning.md) for the method, selected iterations, portable configurations, and reproduction command.
+
+Release `v1.1.0` contains the FOS-trained 40M SAMECFM checkpoint and the surviving AA-PQ iteration-1500 fine-tuned checkpoint. The Instrument-1500, Mixing-1500, and hybrid-770 binaries were lost during cleanup of untracked research outputs; their retained thesis audio is included in the demo, but they are not release assets.

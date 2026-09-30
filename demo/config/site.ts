@@ -3,8 +3,8 @@ export const siteConfig = {
   shortTitle: "Historical Music Restoration",
   description:
     "Audio demonstrations and results for latent-space restoration of historical orchestral recordings.",
-  paperUrl: "/paper.pdf",
-  githubUrl: "https://github.com/stevencho24/End-to-End_historical_music_restoration",
+  paperUrl: "",
+  githubUrl: "https://github.com/stevencho24/End-to-End_historical_music_restoration_PLUS_fine_tuning",
   datasetUrl: "https://doi.org/10.5281/zenodo.22737610",
   datasetStatus: "Published on Zenodo",
   arxivUrl: "",

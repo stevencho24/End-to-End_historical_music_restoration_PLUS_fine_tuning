@@ -7,7 +7,7 @@ Download the final paper model using the checkpoint setup script:
 bash prepare_data.sh
 ```
 
-The script downloads the `v1.0.0` GitHub Release asset, resumes interrupted
+The script downloads the `v1.1.0` GitHub Release asset, resumes interrupted
 downloads, and verifies SHA-256 before installing it at:
 
 ```text
@@ -32,3 +32,13 @@ scripts/train_samecfm40_fos.sh
 ```
 
 This is a fresh optimizer run, not an optimizer-state resume.
+
+## Fine-tuned checkpoint
+
+Private release `v1.1.0` also provides `samecfm_40m_diffusion_nft_aa_pq_iter1500.pt` with SHA-256:
+
+```text
+e0d14a22f1e3b95bca40b533389cb48596324a624818471573f8bc5bb85bddcd
+```
+
+The selected SongBench Instrument, SongBench Mixing, and hybrid checkpoint binaries did not survive research-output cleanup; see [`docs/fine_tuning.md`](../docs/fine_tuning.md).

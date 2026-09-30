@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { historicalExamples } from "@/data/audioExamples";
+import { historicalExamples, rewardFineTuningExamples } from "@/data/audioExamples";
 import { mosPreservation, mosQuality } from "@/data/results";
 
 describe("published research data", () => {
@@ -12,13 +12,18 @@ describe("published research data", () => {
     expect(historicalExamples.every((item) => item.conditions.length === 4)).toBe(true);
   });
 
+  it("provides ten aligned six-condition reward examples", () => {
+    expect(rewardFineTuningExamples).toHaveLength(10);
+    expect(rewardFineTuningExamples.every((item) => item.conditions.length === 6)).toBe(true);
+  });
+
   it("matches the validated subjective sensitivity analysis", () => {
     expect(mosQuality.find((row) => row.method === "CFM40")?.mean).toBe(3.886);
     expect(mosPreservation.find((row) => row.method === "CFM40")?.mean).toBe(4.318);
   });
 
   it("ships every referenced media file", () => {
-    for (const example of historicalExamples) {
+    for (const example of [...historicalExamples, ...rewardFineTuningExamples]) {
       for (const condition of example.conditions) {
         expect(fs.existsSync(path.join(process.cwd(), "public", condition.src))).toBe(true);
       }
